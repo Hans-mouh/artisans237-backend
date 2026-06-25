@@ -4,10 +4,16 @@ require('dotenv').config();
 const express = require('express');
 const cors = require('cors');
 
+const { ensureAdminAccount } = require('./src/seed-admin');
 const authRoutes = require('./src/routes/auth.routes');
 const providerRoutes = require('./src/routes/providers.routes');
 const bookingRoutes = require('./src/routes/bookings.routes');
 const adminRoutes = require('./src/routes/admin.routes');
+
+// Makes sure the admin account from your environment variables exists —
+// runs every time the server starts, does nothing if it's already there.
+// This is what replaces needing Render's paid Shell feature.
+ensureAdminAccount();
 
 const app = express();
 
